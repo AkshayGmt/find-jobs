@@ -1,0 +1,1111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResumeMatch | AI Job Finder</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a class="brand" href="/">
+            <span class="brand-mark">R</span>
+            <span>Resume<span class="brand-light">Match</span></span>
+        </a>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <a class="nav active" href="#search">
+            <span>⌕</span>
+            Resume job search
+        </a>
+
+        <a class="nav" href="#profilePanel">
+            <span>▤</span>
+            Resume profile
+        </a>
+
+        <a class="nav" href="#results" id="resultsNav">
+            <span>▥</span>
+            Search results
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="status-dot"></div>
+
+            <div>
+                <b>Public job sources</b>
+                <small>Multiple job platforms</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main" id="search">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <span class="eyebrow">CAREER DISCOVERY</span>
+
+                <h1>Find your next opportunity.</h1>
+
+                <p class="subhead">
+                    Upload your resume and discover jobs matching
+                    your skills, experience and career goals.
+                </p>
+            </div>
+
+            <span class="top-pill">
+                ✦ Resume-powered matching
+            </span>
+
+        </header>
+
+
+        <!-- RESUME SEARCH -->
+        <section class="search-panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="step">01</span>
+
+                    <h2>Start with your resume</h2>
+
+                    <p>
+                        Extract your skills, work experience and
+                        relevant job titles automatically.
+                    </p>
+                </div>
+
+                <span class="pdf-tag">PDF ONLY</span>
+
+            </div>
+
+
+            <form id="searchForm">
+
+                <!-- PDF UPLOAD -->
+                <label class="upload-zone" for="resume">
+
+                    <span class="upload-icon">↑</span>
+
+                    <strong id="fileTitle">
+                        Drop your resume here or
+                        <em>browse files</em>
+                    </strong>
+
+                    <small id="fileHint">
+                        PDF format · Maximum file size 4 MB
+                    </small>
+
+                    <input
+                        id="resume"
+                        type="file"
+                        accept=".pdf,application/pdf"
+                        required
+                    >
+
+                </label>
+
+
+                <!-- SEARCH FILTERS -->
+                <div class="form-grid">
+
+                    <label class="field">
+
+                        <span>Preferred locations</span>
+
+                        <input
+                            id="location"
+                            type="text"
+                            value="Surat, Ahmedabad, Vadodara, Pune, Remote India"
+                            placeholder="Surat, Ahmedabad, Pune, Remote"
+                        >
+
+                        <small>
+                            Separate multiple locations with commas.
+                        </small>
+
+                    </label>
+
+
+                    <label class="field">
+
+                        <span>Posted date</span>
+
+                        <select id="dateRange">
+
+                            <option>Last 24 hours</option>
+
+                            <option>Last 3 days</option>
+
+                            <option selected>Last 1 week</option>
+
+                            <option>Last 2 weeks</option>
+
+                            <option>Last 1 month</option>
+
+                            <option>Any time</option>
+
+                        </select>
+
+                    </label>
+
+                </div>
+
+
+                <!-- UNDATED JOBS -->
+                <label class="checkline">
+
+                    <input
+                        id="includeUndated"
+                        type="checkbox"
+                    >
+
+                    <span>
+                        Also include jobs without a published date
+                    </span>
+
+                </label>
+
+
+                <!-- SUBMIT -->
+                <button
+                    class="primary-btn"
+                    id="submitBtn"
+                    type="submit"
+                >
+                    Analyse resume & find matching jobs
+                    <span>→</span>
+                </button>
+
+            </form>
+
+
+            <!-- LOADING -->
+            <div class="progress-wrap" id="progressWrap" hidden>
+
+                <div class="spinner"></div>
+
+                <div>
+                    <b>Analysing resume and searching jobs...</b>
+
+                    <small>
+                        Waiting for public job sources to respond.
+                    </small>
+                </div>
+
+            </div>
+
+
+            <!-- ERROR -->
+            <div class="error" id="errorBox" hidden></div>
+
+        </section>
+
+
+
+        <!-- RESUME PROFILE -->
+        <section
+            class="profile-panel"
+            id="profilePanel"
+            hidden
+        >
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="step">02</span>
+
+                    <h2>Your resume profile</h2>
+
+                    <p>
+                        Review the information extracted from your PDF.
+                    </p>
+                </div>
+
+                <span class="verified">
+                    ✓ ANALYSIS COMPLETE
+                </span>
+
+            </div>
+
+
+            <div class="profile-grid">
+
+                <!-- SUMMARY -->
+                <div class="profile-summary">
+
+                    <span class="mini-label">
+                        RESUME SUMMARY
+                    </span>
+
+                    <p id="summaryText"></p>
+
+                    <div class="experience-chip">
+
+                        <span>Experience estimate</span>
+
+                        <b id="experienceText"></b>
+
+                    </div>
+
+                    <small
+                        class="note"
+                        id="experienceNote"
+                    ></small>
+
+                </div>
+
+
+                <!-- SKILLS -->
+                <div class="skills-box">
+
+                    <span class="mini-label">
+                        DETECTED SKILLS
+                    </span>
+
+                    <div
+                        class="chips"
+                        id="skillChips"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- JOB TITLE EDITOR -->
+            <div class="role-editor">
+
+                <div>
+
+                    <span class="mini-label">
+                        JOB TITLES TO SEARCH
+                    </span>
+
+                    <p>
+                        Edit the suggested titles to refine your search.
+                        Separate titles with commas.
+                    </p>
+
+                </div>
+
+                <textarea
+                    id="rolesInput"
+                    rows="3"
+                    aria-label="Job titles"
+                    placeholder="AI Engineer, Python Developer"
+                ></textarea>
+
+                <button
+                    class="secondary-btn"
+                    id="searchAgain"
+                    type="button"
+                >
+                    Search with these titles ↗
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SEARCH RESULTS -->
+        <section
+            class="results-section"
+            id="results"
+            hidden
+        >
+
+            <div class="results-head">
+
+                <div>
+
+                    <span class="step">03</span>
+
+                    <h2>Matching opportunities</h2>
+
+                    <p id="resultSubtitle">
+                        Jobs ranked by relevance to your resume.
+                    </p>
+
+                </div>
+
+                <div
+                    class="result-count"
+                    id="resultCount"
+                >
+                    0 jobs
+                </div>
+
+            </div>
+
+
+            <!-- EXTERNAL JOB PLATFORMS -->
+            <div
+                class="platforms"
+                id="platformLinks"
+            ></div>
+
+
+            <!-- SOURCE STATUS -->
+            <div
+                class="source-note"
+                id="sourceNote"
+            ></div>
+
+
+            <!-- JOB CARDS -->
+            <div
+                class="job-list"
+                id="jobList"
+            ></div>
+
+        </section>
+
+
+        <footer>
+            ResumeMatch
+            <span>·</span>
+            Resume matching is an estimate. Review each job
+            description before applying.
+        </footer>
+
+    </main>
+
+</div>
+
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+"use strict";
+
+
+/* =========================================
+   GLOBAL STATE
+========================================= */
+
+let currentProfile = null;
+
+const $ = (id) => document.getElementById(id);
+
+const MAX_FILE_SIZE = 4 * 1024 * 1024;
+
+
+
+/* =========================================
+   FILE UPLOAD
+========================================= */
+
+$("resume").addEventListener("change", () => {
+
+    const file = $("resume").files[0];
+
+    if (!file) return;
+
+    $("fileTitle").textContent = file.name;
+
+    $("fileHint").textContent =
+        `${(file.size / 1024 / 1024).toFixed(2)} MB · PDF file`;
+
+});
+
+
+
+/* =========================================
+   UI HELPERS
+========================================= */
+
+function busy(status) {
+
+    $("progressWrap").hidden = !status;
+
+    $("submitBtn").disabled = status;
+
+    $("searchAgain").disabled = status;
+
+    $("submitBtn").textContent = status
+        ? "Searching..."
+        : "Analyse resume & find matching jobs →";
+
+}
+
+
+function showError(message) {
+
+    $("errorBox").textContent = message;
+
+    $("errorBox").hidden = false;
+
+}
+
+
+function clearError() {
+
+    $("errorBox").hidden = true;
+
+    $("errorBox").textContent = "";
+
+}
+
+
+async function postJSON(url, options) {
+
+    const response = await fetch(url, options);
+
+    const data = await response.json();
+
+    if (!response.ok) {
+
+        throw new Error(
+            data.error || "Something went wrong."
+        );
+
+    }
+
+    return data;
+
+}
+
+
+
+/* =========================================
+   PDF RESUME ANALYSIS
+========================================= */
+
+$("searchForm").addEventListener(
+    "submit",
+    async (event) => {
+
+        event.preventDefault();
+
+        clearError();
+
+        const file = $("resume").files[0];
+
+        if (!file) {
+
+            showError("Please choose your PDF resume.");
+
+            return;
+
+        }
+
+        if (!file.name.toLowerCase().endsWith(".pdf")) {
+
+            showError("Only PDF resumes are supported.");
+
+            return;
+
+        }
+
+        if (file.size > MAX_FILE_SIZE) {
+
+            showError("Please upload a PDF smaller than 4 MB.");
+
+            return;
+
+        }
+
+        if (file.size === 0) {
+
+            showError("The uploaded file is empty.");
+
+            return;
+
+        }
+
+
+        const form = new FormData();
+
+        form.append("resume", file);
+
+        form.append(
+            "location",
+            $("location").value
+        );
+
+        form.append(
+            "date_range",
+            $("dateRange").value
+        );
+
+        form.append(
+            "include_undated",
+            $("includeUndated").checked ? "true" : "false"
+        );
+
+
+        busy(true);
+
+        try {
+
+            const data = await postJSON(
+                "/api/analyze",
+                {
+                    method: "POST",
+                    body: form
+                }
+            );
+
+            currentProfile = data.profile;
+
+            renderProfile(data.profile);
+
+            renderResults(data);
+
+        } catch (error) {
+
+            showError(error.message);
+
+        } finally {
+
+            busy(false);
+
+        }
+
+    }
+);
+
+
+
+/* =========================================
+   RENDER RESUME PROFILE
+========================================= */
+
+function renderProfile(profile) {
+
+    $("profilePanel").hidden = false;
+
+    $("summaryText").textContent =
+        profile.summary || "No summary extracted.";
+
+    $("experienceText").textContent =
+        profile.experience_label || "Not detected";
+
+    $("experienceNote").textContent =
+        profile.experience_note || "";
+
+
+    // Render skills safely without innerHTML.
+    const container = $("skillChips");
+
+    container.replaceChildren();
+
+    (profile.skills || [])
+        .slice(0, 35)
+        .forEach(skill => {
+
+            const chip = document.createElement("span");
+
+            chip.className = "chip";
+
+            chip.textContent = skill;
+
+            container.appendChild(chip);
+
+        });
+
+
+    // Populate suggested job titles.
+    $("rolesInput").value =
+        (profile.roles || []).join(", ");
+
+}
+
+
+
+/* =========================================
+   SAFE LINK CREATION
+========================================= */
+
+function safeLink(url, label, className = "") {
+
+    const anchor = document.createElement("a");
+
+    anchor.href = url;
+
+    anchor.textContent = label;
+
+    anchor.target = "_blank";
+
+    anchor.rel = "noopener noreferrer";
+
+    if (className) {
+
+        anchor.className = className;
+
+    }
+
+    return anchor;
+
+}
+
+
+function validHttpUrl(value) {
+
+    try {
+
+        const url = new URL(value);
+
+        return (
+            url.protocol === "https:" ||
+            url.protocol === "http:"
+        );
+
+    } catch {
+
+        return false;
+
+    }
+
+}
+
+
+
+/* =========================================
+   RENDER PLATFORM GROUPS
+========================================= */
+
+function renderPlatformGroups(groups) {
+
+    const container = $("platformLinks");
+
+    container.replaceChildren();
+
+    if (!groups || typeof groups !== "object") {
+
+        return;
+
+    }
+
+    Object.entries(groups).forEach(
+        ([groupName, platforms]) => {
+
+            const section = document.createElement("div");
+
+            section.className = "platform-group";
+
+            const heading = document.createElement("h3");
+
+            heading.textContent = groupName;
+
+            section.appendChild(heading);
+
+
+            Object.entries(platforms || {}).forEach(
+                ([platformName, url]) => {
+
+                    if (!validHttpUrl(url)) return;
+
+                    const link = safeLink(
+                        url,
+                        `Search ${platformName} ↗`,
+                        "platform-link"
+                    );
+
+                    section.appendChild(link);
+
+                }
+            );
+
+            container.appendChild(section);
+
+        }
+    );
+
+}
+
+
+
+/* =========================================
+   RENDER JOB RESULTS
+========================================= */
+
+function renderResults(data) {
+
+    const jobs = Array.isArray(data.jobs)
+        ? data.jobs
+        : [];
+
+
+    $("results").hidden = false;
+
+    $("resultCount").textContent =
+        `${jobs.length} jobs`;
+
+
+    $("resultSubtitle").textContent =
+        `Searching: ${(data.searched_roles || []).join(" · ")}`
+        + ` | Date filter: ${data.date_range || $("dateRange").value}`;
+
+
+    // Render platform groups.
+    renderPlatformGroups(data.groups);
+
+
+    // Source errors.
+    if (data.errors && data.errors.length) {
+
+        $("sourceNote").textContent =
+            "Some job sources could not be reached: "
+            + data.errors.join(" · ");
+
+    } else {
+
+        $("sourceNote").textContent =
+            "Jobs are collected from public sources. "
+            + "External platform links open separate search pages.";
+
+    }
+
+
+    // Clear old cards.
+    const jobList = $("jobList");
+
+    jobList.replaceChildren();
+
+
+    if (!jobs.length) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty";
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = "No matching jobs found";
+
+        const paragraph = document.createElement("p");
+
+        paragraph.textContent =
+            "Try a wider date range, another location, "
+            + "or edit your job titles.";
+
+        empty.append(heading, paragraph);
+
+        jobList.appendChild(empty);
+
+        $("results").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        return;
+
+    }
+
+
+    // Render each job.
+    jobs.forEach(job => {
+
+        const card = document.createElement("article");
+
+        card.className = "job-card";
+
+
+        /* JOB HEADER */
+
+        const top = document.createElement("div");
+
+        top.className = "job-top";
+
+
+        const left = document.createElement("div");
+
+
+        const title = document.createElement("h3");
+
+        title.textContent =
+            job.title || "Untitled role";
+
+
+        const company = document.createElement("p");
+
+        company.className = "company";
+
+        company.textContent =
+            `${job.company || "Company not listed"}`
+            + ` · ${job.location || "Location not listed"}`;
+
+
+        left.append(title, company);
+
+
+        /* MATCH SCORE */
+
+        const score = document.createElement("div");
+
+        score.className = "score";
+
+
+        const scoreValue = document.createElement("b");
+
+        scoreValue.textContent =
+            `${Number(job.match_score || 0)}%`;
+
+
+        const scoreLabel = document.createElement("small");
+
+        scoreLabel.textContent = "match";
+
+
+        score.append(scoreValue, scoreLabel);
+
+        top.append(left, score);
+
+        card.appendChild(top);
+
+
+        /* JOB METADATA */
+
+        const meta = document.createElement("div");
+
+        meta.className = "meta";
+
+
+        const metadata = [
+            job.source,
+            job.posted_display || job.posted || "Date not listed",
+            job.salary,
+            job.experience
+        ];
+
+        metadata
+            .filter(Boolean)
+            .forEach(value => {
+
+                const item = document.createElement("span");
+
+                item.textContent = value;
+
+                meta.appendChild(item);
+
+            });
+
+        card.appendChild(meta);
+
+
+        /* MATCHED SKILLS */
+
+        if (
+            Array.isArray(job.matched_skills) &&
+            job.matched_skills.length
+        ) {
+
+            const matched = document.createElement("p");
+
+            matched.className = "matched";
+
+            matched.textContent =
+                "Matched skills: "
+                + job.matched_skills.slice(0, 8).join(", ");
+
+            card.appendChild(matched);
+
+        }
+
+
+        /* JOB DESCRIPTION */
+
+        if (job.description) {
+
+            const description = document.createElement("p");
+
+            description.className = "description";
+
+            const text = job.description;
+
+            description.textContent =
+                text.slice(0, 420)
+                + (text.length > 420 ? "…" : "");
+
+            card.appendChild(description);
+
+        }
+
+
+        /* ACTION BUTTONS */
+
+        const actions = document.createElement("div");
+
+        actions.className = "job-actions";
+
+
+        if (
+            job.job_url &&
+            validHttpUrl(job.job_url)
+        ) {
+
+            actions.appendChild(
+                safeLink(
+                    job.job_url,
+                    "View original listing ↗",
+                    "apply-btn"
+                )
+            );
+
+        }
+
+
+        if (job.email) {
+
+            const email = document.createElement("a");
+
+            email.href = "mailto:" + job.email;
+
+            email.textContent = job.email;
+
+            email.className = "contact-link";
+
+            actions.appendChild(email);
+
+        }
+
+
+        if (job.phone) {
+
+            const phone = document.createElement("span");
+
+            phone.className = "contact-link";
+
+            phone.textContent = job.phone;
+
+            actions.appendChild(phone);
+
+        }
+
+
+        if (actions.childNodes.length) {
+
+            card.appendChild(actions);
+
+        }
+
+
+        jobList.appendChild(card);
+
+    });
+
+
+    $("results").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+
+/* =========================================
+   SEARCH AGAIN WITH EDITED TITLES
+========================================= */
+
+$("searchAgain").addEventListener(
+    "click",
+    async () => {
+
+        if (!currentProfile) {
+
+            showError("Please analyse your resume first.");
+
+            return;
+
+        }
+
+        clearError();
+
+
+        const roles = $("rolesInput").value
+            .split(",")
+            .map(role => role.trim())
+            .filter(Boolean);
+
+
+        if (!roles.length) {
+
+            showError("Enter at least one job title.");
+
+            return;
+
+        }
+
+
+        const payload = {
+
+            roles,
+
+            profile: currentProfile,
+
+            location: $("location").value,
+
+            date_range: $("dateRange").value,
+
+            include_undated: $("includeUndated").checked
+
+        };
+
+
+        busy(true);
+
+        try {
+
+            const data = await postJSON(
+                "/api/search",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(payload)
+
+                }
+            );
+
+            renderResults(data);
+
+        } catch (error) {
+
+            showError(error.message);
+
+        } finally {
+
+            busy(false);
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
